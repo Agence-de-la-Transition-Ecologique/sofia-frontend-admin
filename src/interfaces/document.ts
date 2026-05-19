@@ -1,0 +1,32 @@
+export interface Document {
+    document_id: string
+    document_id_agence: string
+    title?: string
+    publishing_date?: string
+    collection?: string
+    author?: string
+    document_type?: string
+    geo?: string
+    theme?: string
+    audience?: string
+    priorite?: number
+    url?: string
+    thumbnail?: string
+    corpus_id?: string
+    ingestion_id?: string
+    hash?: string
+    page_number?: number
+    summary?: string
+    tee_tags?: string[]
+    ingestion_step?: string
+    status_flag?: string
+    status_title?: string
+    comment?: string
+    is_website?: boolean
+    size?: number
+    mime_type?: string
+    path?: string
+    chat_retrieval_count?: number
+    created_at: string
+    updated_at: string
+}

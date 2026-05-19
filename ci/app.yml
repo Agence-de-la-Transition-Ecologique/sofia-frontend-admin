@@ -1,0 +1,48 @@
+# app - build
+app:build:
+  stage: build
+  extends: .build-container
+  variables:
+    GITLAB_DOCKER_IMAGE: ${CI_REGISTRY_IMAGE}/frontend_admin:${CI_COMMIT_REF_SLUG}-${CI_COMMIT_SHORT_SHA}
+    DOCKER_FILE_PATH: "./Dockerfile"
+    build_args: --build-arg ENV=${ENV}
+
+# app - release
+app:release:
+  stage: release
+  extends: .release
+  variables:
+    GITLAB_DOCKER_IMAGE: ${CI_REGISTRY_IMAGE}/frontend_admin:${CI_COMMIT_REF_SLUG}-${CI_COMMIT_SHORT_SHA}
+    CUSTOM_DOCKER_IMAGE_NAME: frontend_admin
+  needs:
+    - job: app:build
+      artifacts: false
+    - job: app:container_scanning
+      artifacts: false
+
+##
+# SOLR build 
+##
+
+## Uncomment if needed
+
+# solr:build:
+#   stage: build
+#   extends: .build-container
+#   variables:
+#     GITLAB_DOCKER_IMAGE: ${CI_REGISTRY_IMAGE}/solr:${CI_COMMIT_REF_SLUG}-${CI_COMMIT_SHORT_SHA}
+#     DOCKER_FILE_PATH: "./docker/solr/Dockerfile"
+#     build_args: --build-arg ENV=${ENV}
+
+# # solr - release
+# solr:release:
+#   stage: release
+#   extends: .release
+#   variables:
+#     GITLAB_DOCKER_IMAGE: ${CI_REGISTRY_IMAGE}/solr:${CI_COMMIT_REF_SLUG}-${CI_COMMIT_SHORT_SHA}
+#     CUSTOM_DOCKER_IMAGE_NAME: solr
+#   needs:
+#     - job: solr:build
+#       artifacts: false
+#     - job: solr:container_scanning
+#       artifacts: false

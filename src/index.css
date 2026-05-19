@@ -1,0 +1,302 @@
+@import "@codegouvfr/react-dsfr/dsfr/dsfr.main.min.css";
+@import "@codegouvfr/react-dsfr/dsfr/utility/icons/icons.min.css";
+@import "@codegouvfr/react-dsfr/dsfr/utility/colors/colors.min.css";
+
+.fr-modal__body {
+    border-radius: 16px;
+}
+
+/* Make ingestion report modal wider by changing grid column classes */
+.fr-modal[data-fr-opened="true"][id*="ingestion-report"] .fr-col-lg-6,
+.fr-modal[id*="ingestion-report"] .fr-col-lg-6 {
+    /* Change from fr-col-lg-6 to fr-col-lg-8 */
+    flex: 0 0 auto !important;
+    width: calc(100% * 8 / 12) !important;
+    max-width: calc(100% * 8 / 12) !important;
+}
+
+@media (min-width: 62em) {
+
+    .fr-modal[data-fr-opened="true"][id*="ingestion-report"] .fr-col-lg-6,
+    .fr-modal[id*="ingestion-report"] .fr-col-lg-6 {
+        flex: 0 0 auto !important;
+        width: calc(100% * 8 / 12) !important;
+        max-width: calc(100% * 8 / 12) !important;
+    }
+}
+
+/* Increase height of import documents modal */
+.fr-modal[id="import-documents-modal"] .fr-modal__body {
+    min-height: 600px !important;
+}
+
+.fr-card {
+    border-radius: 16px;
+    background-image: undefined;
+    border: 1px solid var(--border-default-grey);
+}
+
+.fr-card__content {
+    padding: 1rem;
+}
+
+.fr-card__footer {
+    padding: 1rem;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* Corpus card hover effect */
+.corpus-card-clickable {
+    transition: background-color 0.2s ease;
+    min-width: 0;
+    max-width: 100%;
+
+    .fr-card__body {
+        height: 200px !important;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .fr-card {
+        min-width: 0;
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .fr-card__content {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+    }
+
+    .fr-card__footer {
+        .fr-text--xs {
+            margin-bottom: 0;
+        }
+
+        .fr-text--sm {
+            margin-bottom: 0;
+        }
+    }
+}
+
+.corpus-card-clickable:hover .fr-card {
+    background-color: var(--background-alt-grey, #f6f6f6);
+}
+
+.fr-container--fluid {
+    overflow: unset;
+}
+
+.fr-container {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0;
+}
+
+.fr-btn {
+    border-radius: 4px;
+}
+
+/* Gradient text for titles */
+.gradient-title {
+    background: linear-gradient(90deg, #0E3081, #8CBCD5 10%, #E53F31 40%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.fr-sidemenu {
+    padding: 0 !important;
+}
+
+/* Remove border from side menu */
+.fr-sidemenu__inner {
+    box-shadow: none !important;
+}
+
+/* Remove all borders from tables */
+.fr-table table {
+    box-shadow: none !important;
+    border: none !important;
+    border-spacing: 0 !important;
+    border-collapse: collapse !important;
+    border-style: none !important;
+    border-width: 0 !important;
+    background-image: none !important;
+}
+
+/* Remove borders from all table cells */
+.fr-table table th,
+.fr-table table td {
+    border: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    border-left: none !important;
+    border-right: none !important;
+}
+
+/* Table row styling - white background with grey separator */
+.fr-table table tbody tr {
+    background-color: white !important;
+    border-bottom: 1px solid var(--border-default-grey) !important;
+}
+
+/* Inactive row styling - grey background for inactive documents */
+.fr-table table tbody tr.inactive-row,
+.fr-table table tbody tr.inactive-row {
+    background-color: var(--background-alt-grey) !important;
+}
+
+.fr-table table tbody tr:last-child {
+    border-bottom: none !important;
+}
+
+/* Header row styling */
+.fr-table table thead tr {
+    background-color: transparent !important;
+    border-bottom: none !important;
+}
+
+/* Ensure table container allows horizontal scroll */
+.fr-table {
+    overflow-x: auto;
+    width: 100%;
+}
+
+/* Ensure table headers display horizontally */
+.fr-table table {
+    display: table !important;
+    table-layout: auto !important;
+}
+
+.fr-table table thead {
+    display: table-header-group !important;
+}
+
+.fr-table table thead tr {
+    display: table-row !important;
+}
+
+.fr-table table thead th {
+    display: table-cell !important;
+    vertical-align: middle !important;
+    position: relative !important;
+}
+
+.fr-table table tbody {
+    display: table-row-group !important;
+}
+
+.fr-table table tbody tr {
+    display: table-row !important;
+}
+
+.fr-table table tbody td {
+    display: table-cell !important;
+}
+
+.fr-table table thead th .fr-btn--sort {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    gap: 0.5rem !important;
+    white-space: nowrap !important;
+    text-align: left !important;
+}
+
+/* Table cell overflow handling */
+.fr-table table td {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+/* Force sidebar folder icons to 16px */
+.fr-sidemenu-wrapper .fr-sidemenu-wrapper {
+    font-size: 16px !important;
+    line-height: 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+}
+
+i::before,
+i::after {
+    font-size: 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+}
+
+/* Toast notification animation */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* Remove border from tabs panel - comprehensive targeting */
+.tabs-no-border .fr-tabs__panel,
+.tabs-no-border .fr-tabs__panel--selected,
+.tabs-no-border .fr-tabs__panel[class*="selected"] {
+    border: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.tabs-no-border .fr-tabs {
+    border: none !important;
+    box-shadow: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+}
+
+/* Remove any border from tabs list */
+.tabs-no-border .fr-tabs__list {
+    border: none !important;
+    border-bottom: none !important;
+    padding-left: 0 !important;
+
+    li :first-child {
+        margin-left: 0 !important;
+    }
+}
+
+/* Remove border from the container div that wraps the panel content */
+.tabs-no-border .fr-tabs__panel>div {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Target any element with fr-tabs classes that might have borders */
+.tabs-no-border [class*="fr-tabs"] {
+    border-top: none !important;
+}
+
+.tabs-no-border .fr-tabs::before,
+.tabs-no-border .fr-tabs::after {
+    border-top: 1px solid var(--border-default-grey);
+    box-shadow: none !important;
+}
+
+/* Remove text-decoration from sidebar links */
+.sidebar-link,
+.sidebar-link a,
+.sidebar-link span,
+.sidebar-link span a {
+    background-image: none !important;
+}

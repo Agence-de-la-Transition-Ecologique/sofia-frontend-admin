@@ -1,0 +1,76 @@
+[extend]
+useDefault = true
+
+# ──────────────────────────────────────────────
+# Project-specific rules based on .env values
+# ──────────────────────────────────────────────
+
+# Catch hardcoded ADEME Keycloak URL (internal infrastructure)
+[[rules]]
+id = "ademe-keycloak-url"
+description = "Hardcoded ADEME Keycloak URL"
+regex = '''int-moncompte\.ademe\.fr'''
+keywords = ["ademe", "moncompte"]
+
+# Catch hardcoded Keycloak client ID
+[[rules]]
+id = "ademe-keycloak-client-id"
+description = "Hardcoded ADEME Keycloak client ID (int-sofiav2)"
+regex = '''int-sofiav2'''
+keywords = ["int-sofiav2"]
+
+# Catch hardcoded Keycloak realm name used in this project
+[[rules]]
+id = "ademe-keycloak-realm"
+description = "Hardcoded ADEME Keycloak realm name"
+regex = '''(?i)realm\s*[:=]\s*['"]?integration['"]?'''
+keywords = ["integration"]
+
+# ──────────────────────────────────────────────
+# Generic rules for technologies in the stack
+# ──────────────────────────────────────────────
+
+[[rules]]
+id = "scaleway-key"
+description = "Scaleway API key"
+regex = '''SCW[A-Z0-9]{20,}'''
+keywords = ["SCW"]
+
+[[rules]]
+id = "scaleway-secret"
+description = "Scaleway secret key"
+regex = '''[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'''
+keywords = ["scw", "scaleway"]
+
+[[rules]]
+id = "mistral-api-key"
+description = "Mistral AI API key"
+regex = '''(?i)mistral[_-]?api[_-]?key\s*[:=]\s*['"]?[A-Za-z0-9]{32,}['"]?'''
+keywords = ["mistral"]
+
+[[rules]]
+id = "qdrant-api-key"
+description = "Qdrant API key"
+regex = '''(?i)qdrant[_-]?api[_-]?key\s*[:=]\s*['"]?[A-Za-z0-9]{32,}['"]?'''
+keywords = ["qdrant"]
+
+[[rules]]
+id = "vite-hardcoded-key"
+description = "Hardcoded VITE_ environment variable with long value in source"
+regex = '''VITE_[A-Z_]+\s*[:=]\s*['"][A-Za-z0-9+/=_-]{20,}['"]'''
+path = '''\.tsx?$'''
+keywords = ["VITE_"]
+
+[allowlist]
+paths = [
+    '''\.env$''',
+    '''\.env\..*$''',
+    '''\.env\.example$''',
+    '''node_modules/''',
+    '''dist/''',
+    '''build/''',
+    '''\.next/''',
+    '''package-lock\.json$''',
+    '''gitleaks-report.*\.json$''',
+    '''\.gitleaks\.toml$''',
+]

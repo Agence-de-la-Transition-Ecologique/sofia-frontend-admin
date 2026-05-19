@@ -1,0 +1,18 @@
+stages:
+  #- compliance
+  - build
+  - docker
+  - test
+  - release
+  - update
+
+include:
+  #- component: $CI_SERVER_FQDN/ademe-group/infrastructure/ademe-cicd-templates/registry-non-compliance/scanner@~latest
+  - local: '/ci/app.yml'
+  - local: '/ci/tests.yml'
+  - project: "ademe-group/infrastructure/deploy-template-v3"
+    ref: main
+    file: ".gitlab-ci.service.yml"
+
+variables:
+  DOCKER_IMAGE_FORMAT: "${CI_COMMIT_REF_SLUG}-${CI_COMMIT_SHORT_SHA}"

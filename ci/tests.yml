@@ -1,0 +1,37 @@
+### app - TESTS
+
+# React application tests
+app:test:
+  stage: test
+  image: node:20-alpine
+  before_script:
+    - npm ci
+  script:
+    - npm run build
+    - npm run test:ci
+  artifacts:
+    expire_in: 1 week
+  only:
+    - merge_requests
+    - main
+    - develop
+
+### app - BASE IMAGE
+
+app:container_scanning:
+  stage: test
+  extends: .container_scanning
+  variables:
+    GITLAB_DOCKER_IMAGE: ${CI_REGISTRY_IMAGE}/frontend_admin:${CI_COMMIT_REF_SLUG}-${CI_COMMIT_SHORT_SHA}
+  needs:
+    - job: app:build
+      artifacts: false
+
+# solr:container_scanning:
+#   stage: test
+#   extends: .container_scanning
+#   variables:
+#     GITLAB_DOCKER_IMAGE: ${CI_REGISTRY_IMAGE}/solr:${CI_COMMIT_REF_SLUG}-${CI_COMMIT_SHORT_SHA}
+#   needs:
+#     - job: solr:build
+#       artifacts: false
